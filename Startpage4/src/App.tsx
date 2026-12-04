@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Settings, Terminal } from 'lucide-react';
+import { Settings, Terminal, Bookmark as BookmarkIcon } from 'lucide-react';
 
 import { Category, Bookmark, StartpageSettings, ThemeType } from './types';
 import { THEME_CONFIGS } from './themeConfig';
@@ -10,6 +10,7 @@ import SearchWidget from './components/SearchWidget';
 import DashboardWidgets from './components/DashboardWidgets';
 import BookmarksGrid from './components/BookmarksGrid';
 import SettingsPanel from './components/SettingsPanel';
+import BookmarkManager from './components/BookmarkManager';
 import { CategoryModal, BookmarkModal } from './components/DialogModals';
 
 import TerminalLayout from './components/TerminalLayout';
@@ -41,6 +42,7 @@ export default function App() {
 
   // Settings Panel State
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isBookmarkManagerOpen, setIsBookmarkManagerOpen] = useState(false);
 
   // Category Modal States
   const [catModalOpen, setCatModalOpen] = useState(false);
@@ -188,6 +190,24 @@ export default function App() {
         };
       })
     );
+  };
+
+  const handleMoveBookmark = (fromCategoryId: string, bookmarkId: string, toCategoryId: string) => {
+    if (fromCategoryId === toCategoryId) return;
+    setCategories(prev => {
+      const source = prev.find(cat => cat.id === fromCategoryId);
+      const bookmark = source?.bookmarks.find(bm => bm.id === bookmarkId);
+      if (!bookmark || !prev.some(cat => cat.id === toCategoryId)) return prev;
+      return prev.map(cat => {
+        if (cat.id === fromCategoryId) {
+          return { ...cat, bookmarks: cat.bookmarks.filter(bm => bm.id !== bookmarkId) };
+        }
+        if (cat.id === toCategoryId) {
+          return { ...cat, bookmarks: [...cat.bookmarks, bookmark] };
+        }
+        return cat;
+      });
+    });
   };
 
   const handleSwapBookmarkOrder = (categoryId: string, idx1: number, idx2: number) => {
@@ -501,6 +521,21 @@ export default function App() {
         </div>
       </div>
 
+      {/* FIXED BOOKMARK MANAGER BUTTON - available in every layout */}
+      <button
+        onClick={() => setIsBookmarkManagerOpen(true)}
+        className="fixed bottom-6 left-6 sm:left-[5.25rem] w-12 h-12 rounded-full border flex items-center justify-center transition-all duration-300 group shadow-lg z-50 cursor-pointer text-white"
+        style={{
+          borderColor: `${settings.accentColor}44`,
+          backgroundColor: 'rgba(10, 10, 15, 0.8)',
+          boxShadow: `0 0 10px ${settings.accentColor}22`
+        }}
+        title="Open Bookmark Manager"
+        aria-label="Open Bookmark Manager"
+      >
+        <BookmarkIcon size={19} style={{ color: settings.accentColor }} />
+      </button>
+
       {/* FIXED SETTINGS TOGGLE BUTTON */}
       <button
         onClick={() => setIsSettingsOpen(true)}
@@ -524,6 +559,20 @@ export default function App() {
       >
         <Settings className="group-hover:rotate-90 transition-transform duration-500" size={20} />
       </button>
+
+      <BookmarkManager
+        isOpen={isBookmarkManagerOpen}
+        onClose={() => setIsBookmarkManagerOpen(false)}
+        categories={categories}
+        theme={activeTheme}
+        onAddCategory={handleOpenAddCategory}
+        onEditCategory={handleOpenEditCategory}
+        onDeleteCategory={handleDeleteCategory}
+        onAddBookmark={handleOpenAddBookmark}
+        onEditBookmark={handleOpenEditBookmark}
+        onDeleteBookmark={handleDeleteBookmark}
+        onMoveBookmark={handleMoveBookmark}
+      />
 
       {/* SETTINGS PANEL COMPONENT */}
       <SettingsPanel
