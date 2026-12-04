@@ -511,15 +511,12 @@ showClockCheckbox.addEventListener('change', () => {
 themeSelect.addEventListener('change', () => {
     settings.theme = themeSelect.value;
     document.body.setAttribute('data-theme', settings.theme);
-    
-    // When theme changes, the CSS handles setting --accent-color and --accent-shadow
-    // based on the data-theme. So, we reset the accentColorPicker to match the theme's
-    // primary accent color, or the default if the theme itself doesn't explicitly set it.
-    // The most robust way is to just grab the computed style after theme is applied.
-    const computedAccentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim();
-    settings.accentColor = computedAccentColor; // Store the currently active accent color
-    accentColorPicker.value = computedAccentColor; // Update picker to reflect theme's accent
-    
+    // Clear the saved inline accent so the newly selected theme can supply its own.
+    document.documentElement.style.removeProperty('--accent-color');
+    document.documentElement.style.removeProperty('--accent-shadow');
+    const computedAccentColor = getComputedStyle(document.body).getPropertyValue('--accent-color').trim();
+    settings.accentColor = computedAccentColor || '#0ff';
+    accentColorPicker.value = settings.accentColor;
     saveSettings();
 });
 
