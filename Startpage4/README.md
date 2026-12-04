@@ -1,20 +1,21 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Startpage 4
 
-# Run and deploy your AI Studio app
+Startpage 4 is a standalone browser startpage built with plain HTML, CSS and JavaScript.
 
-This contains everything you need to run your app locally.
+## Open it
 
-View your app in AI Studio: https://ai.studio/apps/190fd43c-7bd3-4737-95c7-6f1c191d88c7
+1. Open `index.html` directly in Chrome, Edge or Firefox.
+2. Use the gear button to change the theme, accent colour, search engine and layout.
+3. Select the bookmark icon to manage bookmarks.
 
-## Run Locally
+No Node.js, React, Vite, build step or terminal is required.
 
-**Prerequisites:**  Node.js
+## Files
 
+- `index.html` — startpage and dashboard
+- `bookmarks.html` — bookmark manager
+- `bookmarks.js` — bookmark add/edit/delete, category management, drag-and-drop ordering and local saving
+- `dashboard.js` — clock, search, settings and dashboard widgets
+- `style.css` — themes and layout styles
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Bookmarks and settings are saved in the browser's local storage. Keep these files together in the same folder.
