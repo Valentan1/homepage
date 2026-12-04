@@ -4,6 +4,7 @@ import { Settings, Terminal, Bookmark as BookmarkIcon } from 'lucide-react';
 import { Category, Bookmark, StartpageSettings, ThemeType } from './types';
 import { THEME_CONFIGS } from './themeConfig';
 import { DEFAULT_CATEGORIES, DEFAULT_SETTINGS } from './defaultData';
+import { createRecordId, normalizeHomepageData } from './dataMigration';
 
 import ClockWidget from './components/ClockWidget';
 import SearchWidget from './components/SearchWidget';
@@ -25,7 +26,7 @@ export default function App() {
   const [categories, setCategories] = useState<Category[]>(() => {
     try {
       const stored = localStorage.getItem('homepageData');
-      return stored ? JSON.parse(stored) : DEFAULT_CATEGORIES;
+      return stored ? normalizeHomepageData(JSON.parse(stored)) : DEFAULT_CATEGORIES;
     } catch {
       return DEFAULT_CATEGORIES;
     }
@@ -102,7 +103,7 @@ export default function App() {
     } else {
       // Create new
       const newCat: Category = {
-        id: `cat-${Date.now()}`,
+        id: createRecordId('cat'),
         title,
         isOpen: true,
         bookmarks: [],
@@ -166,7 +167,7 @@ export default function App() {
         } else {
           // Add new bookmark
           const newBm: Bookmark = {
-            id: `bm-${Date.now()}`,
+            id: createRecordId('bm'),
             name,
             url,
           };
@@ -269,7 +270,7 @@ export default function App() {
       try {
         const imported = JSON.parse(event.target?.result as string);
         if (imported.homepageData && Array.isArray(imported.homepageData)) {
-          setCategories(imported.homepageData);
+          setCategories(normalizeHomepageData(imported.homepageData));
           if (imported.settings) {
             setSettings(prev => ({ ...prev, ...imported.settings }));
           }
@@ -279,7 +280,7 @@ export default function App() {
           alert('System restore complete. All data streams successfully integrated.');
           setIsSettingsOpen(false);
         } else if (Array.isArray(imported)) {
-          setCategories(imported);
+          setCategories(normalizeHomepageData(imported));
           alert('System restore complete. Category arrays loaded successfully.');
           setIsSettingsOpen(false);
         } else {
@@ -326,7 +327,7 @@ export default function App() {
         }
         const name = args.slice(2).join(' ');
         const newCat: Category = {
-          id: `cat-${Date.now()}`,
+          id: createRecordId('cat'),
           title: name,
           isOpen: true,
           bookmarks: [],
@@ -379,7 +380,7 @@ export default function App() {
     setCategories((prev) => {
       const catIndex = prev.findIndex((c) => c.title.toLowerCase() === categoryTitle.toLowerCase());
       const newBm: Bookmark = {
-        id: `bm-${Date.now()}`,
+        id: createRecordId('bm'),
         name,
         url,
       };
@@ -394,7 +395,7 @@ export default function App() {
         });
       } else {
         const newCat: Category = {
-          id: `cat-${Date.now()}`,
+          id: createRecordId('cat'),
           title: categoryTitle,
           isOpen: true,
           bookmarks: [newBm],
