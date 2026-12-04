@@ -1,0 +1,188 @@
+const search = document.getElementById('search');
+const clock = document.getElementById('clock');
+const categoriesContainer = document.getElementById('categories-container');
+const addCategoryBtn = document.getElementById('add-category');
+const settingsBtn = document.getElementById('settings-btn');
+const settingsPanel = document.getElementById('settings-panel');
+const resetBtn = document.getElementById('reset');
+const showClockCheckbox = document.getElementById('show-clock');
+
+const importBtn = document.getElementById('import');
+const exportBtn = document.getElementById('export');
+const importFileInput = document.getElementById('import-file');
+
+let homepageData = JSON.parse(localStorage.getItem('homepageData')) || [];
+
+// === RENDER UI ===
+function render() {
+  categoriesContainer.innerHTML = '';
+  homepageData.forEach((category, catIndex) => {
+    const categoryDiv = document.createElement('div');
+    categoryDiv.className = 'category';
+
+    const titleRow = document.createElement('div');
+    titleRow.className = 'category-header';
+
+    const title = document.createElement('h2');
+    title.textContent = category.title;
+
+   // Delete category button
+	const deleteCategoryBtn = document.createElement('button');
+	deleteCategoryBtn.className = 'delete-category-btn icon-button';
+	deleteCategoryBtn.innerHTML = '<i class="fas fa-trash"></i>';
+	deleteCategoryBtn.onclick = () => {
+	if (confirm(`Delete category "${category.title}"?`)) {
+    homepageData.splice(catIndex, 1);
+    save();
+  }
+};
+    titleRow.appendChild(title);
+    titleRow.appendChild(deleteCategoryBtn);
+    categoryDiv.appendChild(titleRow);
+
+    category.bookmarks.forEach((bookmark, bmIndex) => {
+      const bmDiv = document.createElement('div');
+      bmDiv.className = 'bookmark';
+
+      const link = document.createElement('a');
+      link.href = bookmark.url;
+      link.textContent = bookmark.name;
+      link.target = '_blank';
+
+     // Edit bookmark button
+	const editBtn = document.createElement('button');
+	editBtn.className = 'icon-button';
+	editBtn.innerHTML = '<i class="fas fa-pen"></i>';
+	editBtn.onclick = () => {
+	const newName = prompt('Edit bookmark name:', bookmark.name);
+	const newUrl = prompt('Edit URL:', bookmark.url);
+	if (newName && newUrl) {
+    bookmark.name = newName;
+    bookmark.url = newUrl;
+    save();
+  }
+};
+
+
+      // Delete bookmark button
+const deleteBtn = document.createElement('button');
+deleteBtn.className = 'icon-button';
+deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+deleteBtn.onclick = () => {
+  category.bookmarks.splice(bmIndex, 1);
+  save();
+};
+
+
+      bmDiv.appendChild(link);
+      bmDiv.appendChild(editBtn);
+      bmDiv.appendChild(deleteBtn);
+      categoryDiv.appendChild(bmDiv);
+    });
+
+    const addBookmarkBtn = document.createElement('button');
+    addBookmarkBtn.textContent = '+ Add Bookmark';
+    addBookmarkBtn.onclick = () => {
+      const name = prompt('Bookmark name:');
+      const url = prompt('Bookmark URL:');
+      if (name && url) {
+        category.bookmarks.push({ name, url });
+        save();
+      }
+    };
+    categoryDiv.appendChild(addBookmarkBtn);
+    categoriesContainer.appendChild(categoryDiv);
+  });
+}
+
+// === SAVE DATA ===
+function save() {
+  localStorage.setItem('homepageData', JSON.stringify(homepageData));
+  render();
+}
+
+// === ADD CATEGORY ===
+addCategoryBtn.addEventListener('click', () => {
+  const title = prompt('Category name:');
+  if (title) {
+    homepageData.push({ title, bookmarks: [] });
+    save();
+  }
+});
+
+// === SETTINGS TOGGLE ===
+settingsBtn.addEventListener('click', () => {
+  settingsPanel.style.display = settingsPanel.style.display === 'flex' ? 'none' : 'flex';
+});
+
+// === RESET ===
+resetBtn.addEventListener('click', () => {
+  if (confirm('Reset all data?')) {
+    localStorage.removeItem('homepageData');
+    homepageData = [];
+    render();
+  }
+});
+
+// === SHOW CLOCK ===
+showClockCheckbox.addEventListener('change', () => {
+  clock.style.display = showClockCheckbox.checked ? 'block' : 'none';
+});
+
+// === CLOCK ===
+function updateClock() {
+  const now = new Date();
+  clock.textContent = now.toLocaleTimeString();
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// === SEARCH BAR ===
+search.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const query = encodeURIComponent(search.value);
+    window.location.href = `https://search.brave.com/search?q=${query}`;
+  }
+});
+
+// === EXPORT ===
+exportBtn.addEventListener('click', () => {
+  const dataStr = JSON.stringify(homepageData, null, 2);
+  const blob = new Blob([dataStr], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'homepage_backup.json';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// === IMPORT ===
+importBtn.addEventListener('click', () => {
+  importFileInput.click();
+});
+
+importFileInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function (event) {
+    try {
+      homepageData = JSON.parse(event.target.result);
+      save();
+    } catch (err) {
+      alert('Invalid file format.');
+    }
+  };
+  reader.readAsText(file);
+});
+
+// === INITIALIZE ===
+render();
+const themeSelect = document.getElementById('theme-select');
+
+themeSelect.addEventListener('change', () => {
+  const selectedTheme = themeSelect.value;
+  document.body.setAttribute('data-theme', selectedTheme);
+});
+

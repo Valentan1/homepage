@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Cyberpunk Startpage</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+</head>
+<body>
+    <div id="search-container">
+        <input type="text" id="search" placeholder="Search the web..." />
+        <div id="clock"></div>
+    </div>
+
+    <button id="add-category">+ Add Category</button>
+    <div id="categories-container"></div>
+
+    <button id="settings-btn">⚙️</button>
+
+    <div id="settings-panel">
+        <label for="show-clock">
+            <input type="checkbox" id="show-clock"> Show Clock
+        </label>
+
+        <label for="theme-select">Theme:</label>
+        <select id="theme-select">
+            </select>
+        
+        <label for="layout-select">Layout Style:</label>
+        <select id="layout-select">
+            <option value="default">Default List</option>
+            <option value="grid">Grid</option>
+            <option value="horizontal">Horizontal Band</option>
+        </select>
+        
+        <label for="accent-color-picker">Accent Color:</label>
+        <input type="color" id="accent-color-picker">
+
+        <label for="search-engine-select">Search Engine:</label>
+        <select id="search-engine-select">
+            <option value="brave">Brave</option>
+            <option value="google">Google</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+            <option value="ecosia">Ecosia</option>
+            <option value="bing">Bing</option>
+            <option value="youtube">YouTube</option>
+            <option value="wikipedia">Wikipedia</option>
+            <option value="other">Other (Custom URL)</option>
+        </select>
+        <input type="url" id="custom-search-url-input" placeholder="e.g., https://example.com/s?q=%s" style="display: none;">
+        
+        <button id="reset">Reset All Data</button>
+        <button id="export">Export Data</button>
+        <input type="file" id="import-file" accept=".json" style="display: none;">
+        <button id="import">Import Data</button>
+    </div>
+
+    <div id="category-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3><span id="category-modal-title-text">Add New</span> Category</h3>
+            <input type="text" id="category-name-input" placeholder="Category Name" />
+            <div class="modal-actions">
+                <button id="category-save-btn">Save</button>
+                <button id="category-cancel-btn" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="bookmark-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3><span id="bookmark-modal-title-text">Add New</span> Bookmark</h3>
+            <input type="text" id="bookmark-name-input" placeholder="Bookmark Name" />
+            <input type="url" id="bookmark-url-input" placeholder="Bookmark URL" />
+            <div class="modal-actions">
+                <button id="bookmark-save-btn">Save</button>
+                <button id="bookmark-cancel-btn" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+    <script src="bookmarks.js"></script>
+</body>
+</html>

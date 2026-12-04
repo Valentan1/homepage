@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+</head>
+<body>
+    <!-- Re-used elements -->
+    <div id="search-container">
+        <input type="text" id="search" placeholder="Search the web..." />
+        <div id="clock"></div>
+    </div>
+
+    <!-- New Dashboard Content -->
+    <div id="dashboard-container">
+        <div id="weather-widget" class="widget">
+            <h3>Weather</h3>
+            <div id="weather-content" style="height: 150px;">
+            <iframe id="weather-iframe" src="about:blank" style="width: 100%; height: 100%; border: none; background: transparent; display: none;"></iframe>
+            <p id="weather-loading-text">Loading weather...</p>
+        </div>
+        </div>
+        <div id="rss-widget" class="widget">
+            <h3>News Feed</h3>
+            <div id="rss-content"><p>Loading feed...</p></div>
+        </div>
+    </div>
+
+    <!-- Re-used settings button -->
+    <button id="settings-btn">⚙️</button>
+
+    <div id="settings-panel">
+        <label for="show-clock">
+            <input type="checkbox" id="show-clock"> Show Clock
+        </label>
+
+        <label for="theme-select">Theme:</label>
+        <select id="theme-select">
+            </select>
+        
+        <label for="layout-select">Layout Style:</label>
+        <select id="layout-select">
+            <option value="default">Default List</option>
+            <option value="grid">Grid</option>
+            <option value="horizontal">Horizontal Band</option>
+        </select>
+        
+        <label for="accent-color-picker">Accent Color:</label>
+        <input type="color" id="accent-color-picker">
+
+        <label for="search-engine-select">Search Engine:</label>
+        <select id="search-engine-select">
+            <option value="brave">Brave</option>
+            <option value="google">Google</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+            <option value="ecosia">Ecosia</option>
+            <option value="bing">Bing</option>
+            <option value="youtube">YouTube</option>
+            <option value="wikipedia">Wikipedia</option>
+            <option value="other">Other (Custom URL)</option>
+        </select>
+        <input type="url" id="custom-search-url-input" placeholder="e.g., https://example.com/s?q=%s" style="display: none;">
+        
+        <label for="rss-feed-url-input">RSS Feed URL:</label>
+        <input type="url" id="rss-feed-url-input" placeholder="https://example.com/feed.xml">
+        
+        <button id="reset">Reset All Data</button>
+        <button id="export">Export Data</button>
+        <input type="file" id="import-file" accept=".json" style="display: none;">
+        <button id="import">Import Data</button>
+    </div>
+    
+    <!-- New button to link to bookmarks -->
+    <a href="bookmarks.html" id="bookmarks-link-btn" title="Go to Bookmarks">
+        <i class="fas fa-bookmark"></i>
+    </a>
+
+    <!-- We will create a new dashboard.js for this page's logic -->
+    <script src="dashboard.js"></script>
+</body>
+</html>
