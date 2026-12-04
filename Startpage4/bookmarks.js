@@ -101,6 +101,7 @@ function render() {
     homepageData.forEach((category, catIndex) => {
         const categoryDiv = document.createElement('div');
         categoryDiv.className = 'category';
+        categoryDiv.dataset.categoryIndex = String(catIndex);
 
         const titleRow = document.createElement('div');
         titleRow.className = 'category-header';
@@ -239,13 +240,13 @@ function render() {
                 animation: 150,
                 ghostClass: 'sortable-ghost',
                 onEnd: function (evt) {
-                    const categoryTitle = evt.from.closest('.category').querySelector('h2').textContent;
-                    const currentCatIndex = homepageData.findIndex(c => c.title === categoryTitle);
+                    const sourceIndex = Number(evt.from.closest('.category').dataset.categoryIndex);
+                    const targetIndex = Number(evt.to.closest('.category').dataset.categoryIndex);
                     const oldIndex = evt.oldDraggableIndex ?? evt.oldIndex;
                     const newIndex = evt.newDraggableIndex ?? evt.newIndex;
-                    if (currentCatIndex !== -1 && oldIndex >= 0 && newIndex >= 0) {
-                        const movedBookmark = homepageData[currentCatIndex].bookmarks.splice(oldIndex, 1)[0];
-                        homepageData[currentCatIndex].bookmarks.splice(newIndex, 0, movedBookmark);
+                    if (homepageData[sourceIndex] && homepageData[targetIndex] && oldIndex >= 0 && newIndex >= 0) {
+                        const movedBookmark = homepageData[sourceIndex].bookmarks.splice(oldIndex, 1)[0];
+                        homepageData[targetIndex].bookmarks.splice(newIndex, 0, movedBookmark);
                         save();
                     }
                 }
