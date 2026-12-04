@@ -1025,3 +1025,17 @@ body[data-layout="horizontal"] #categories-container { justify-content:flex-star
   .category { width:100%; max-width:none; }
   #settings-panel { left:12px; bottom:76px; width:min(280px,calc(100vw - 48px)); }
 }
+
+.category { padding-bottom:20px; }
+.category-header { display:flex; align-items:center; gap:7px; margin-bottom:12px; }
+.category-header h2 { flex:1; min-width:0; margin:0; }
+.category-header .icon-button {
+  position:static; display:inline-flex; align-items:center; justify-content:center;
+  flex:0 0 28px; width:28px; height:28px; padding:0; margin:0;
+  border:1px solid var(--line); border-radius:8px;
+  background:rgba(255,255,255,.06); color:var(--muted);
+  font:600 17px/1 Inter,system-ui,sans-serif; cursor:pointer; opacity:1;
+}
+.category-header .icon-button:hover {
+  background:var(--accent-color); border-color:var(--accent-color); color:#07111d;
+}
