@@ -1,0 +1,10 @@
+{
+  "name": "Remix: Cyberpunk Startpage",
+  "description": "An interactive, customizable cyberpunk startpage and dashboard featuring widgets, RSS feeds, customizable themes, layout engines, and bookmark management.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
