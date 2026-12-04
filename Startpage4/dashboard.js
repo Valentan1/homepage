@@ -571,6 +571,8 @@ resetBtn.addEventListener('click', () => {
             accentColor: '#0ff',
             layout: 'default'
         };
+        document.documentElement.style.removeProperty('--accent-color');
+        document.documentElement.style.removeProperty('--accent-shadow');
         saveSettings();
         // Re-apply all settings to the UI
         initialize();
@@ -586,11 +588,13 @@ showClockCheckbox.addEventListener('change', () => {
 themeSelect.addEventListener('change', () => {
     settings.theme = themeSelect.value;
     document.body.setAttribute('data-theme', settings.theme);
-    
-    const computedAccentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim();
-    settings.accentColor = computedAccentColor;
-    accentColorPicker.value = computedAccentColor;
-    
+    // Let the selected theme provide its own accent instead of retaining
+    // an old inline custom colour that would override the theme stylesheet.
+    document.documentElement.style.removeProperty('--accent-color');
+    document.documentElement.style.removeProperty('--accent-shadow');
+    const computedAccentColor = getComputedStyle(document.body).getPropertyValue('--accent-color').trim();
+    settings.accentColor = computedAccentColor || '#0ff';
+    accentColorPicker.value = settings.accentColor;
     saveSettings();
 });
 
