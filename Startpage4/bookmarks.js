@@ -174,12 +174,13 @@ function render() {
         editCategoryBtn.className = 'icon-button edit-category-btn';
         editCategoryBtn.type = 'button';
         editCategoryBtn.title = 'Rename category';
-        editCategoryBtn.innerHTML = '<i class="fas fa-pen"></i>';
+        editCategoryBtn.innerHTML = '✎';
         editCategoryBtn.onclick = () => openCategoryModal(true, category.title, catIndex);
 
         const deleteCategoryBtn = document.createElement('button');
         deleteCategoryBtn.className = 'delete-category-btn icon-button';
-        deleteCategoryBtn.innerHTML = '<i class="fas fa-trash"></i>';
+        deleteCategoryBtn.title = 'Delete category';
+        deleteCategoryBtn.innerHTML = '×';
         deleteCategoryBtn.onclick = () => {
             if (confirm(`Delete category "${category.title}"?`)) {
                 homepageData.splice(catIndex, 1);
@@ -207,12 +208,14 @@ function render() {
 
             const editBtn = document.createElement('button');
             editBtn.className = 'icon-button edit-bookmark-btn';
-            editBtn.innerHTML = '<i class="fas fa-pen"></i>';
+            editBtn.title = 'Edit bookmark';
+            editBtn.innerHTML = '✎';
             editBtn.onclick = () => openBookmarkModal(catIndex, bmIndex, bookmark);
 
             const deleteBtn = document.createElement('button');
             deleteBtn.className = 'icon-button delete-bookmark-btn';
-            deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+            deleteBtn.title = 'Delete bookmark';
+            deleteBtn.innerHTML = '×';
             deleteBtn.onclick = () => {
                 category.bookmarks.splice(bmIndex, 1);
                 save();
