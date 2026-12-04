@@ -232,38 +232,42 @@ function render() {
         categoriesContainer.appendChild(categoryDiv);
 
         // Initialize Sortable for bookmarks within this category
-        sortableInstances.push(Sortable.create(bookmarkSection, {
-            group: 'bookmarks',
-            draggable: '.bookmark',
-            animation: 150,
-            ghostClass: 'sortable-ghost',
-            onEnd: function (evt) {
-                const categoryTitle = evt.from.closest('.category').querySelector('h2').textContent;
-                const currentCatIndex = homepageData.findIndex(c => c.title === categoryTitle);
-                const oldIndex = evt.oldDraggableIndex ?? evt.oldIndex;
-                const newIndex = evt.newDraggableIndex ?? evt.newIndex;
-                if (currentCatIndex !== -1 && oldIndex >= 0 && newIndex >= 0) {
-                    const movedBookmark = homepageData[currentCatIndex].bookmarks.splice(oldIndex, 1)[0];
-                    homepageData[currentCatIndex].bookmarks.splice(newIndex, 0, movedBookmark);
-                    save();
+        if (typeof Sortable !== 'undefined') {
+            sortableInstances.push(Sortable.create(bookmarkSection, {
+                group: 'bookmarks',
+                draggable: '.bookmark',
+                animation: 150,
+                ghostClass: 'sortable-ghost',
+                onEnd: function (evt) {
+                    const categoryTitle = evt.from.closest('.category').querySelector('h2').textContent;
+                    const currentCatIndex = homepageData.findIndex(c => c.title === categoryTitle);
+                    const oldIndex = evt.oldDraggableIndex ?? evt.oldIndex;
+                    const newIndex = evt.newDraggableIndex ?? evt.newIndex;
+                    if (currentCatIndex !== -1 && oldIndex >= 0 && newIndex >= 0) {
+                        const movedBookmark = homepageData[currentCatIndex].bookmarks.splice(oldIndex, 1)[0];
+                        homepageData[currentCatIndex].bookmarks.splice(newIndex, 0, movedBookmark);
+                        save();
+                    }
                 }
-            }
-        }));
+            }));
+        }
     });
 
     // Initialize Sortable for categories
-    sortableInstances.push(Sortable.create(categoriesContainer, {
-        animation: 150,
-        handle: 'h2',
-        filter: '.delete-category-btn, .add-bookmark-btn',
-        preventOnFilter: false,
-        ghostClass: 'sortable-ghost',
-        onEnd: function (evt) {
-            const movedCategory = homepageData.splice(evt.oldIndex, 1)[0];
-            homepageData.splice(evt.newIndex, 0, movedCategory);
-            save();
-        }
-    }));
+    if (typeof Sortable !== 'undefined') {
+        sortableInstances.push(Sortable.create(categoriesContainer, {
+            animation: 150,
+            handle: 'h2',
+            filter: '.delete-category-btn, .edit-category-btn, .add-bookmark-btn',
+            preventOnFilter: false,
+            ghostClass: 'sortable-ghost',
+            onEnd: function (evt) {
+                const movedCategory = homepageData.splice(evt.oldIndex, 1)[0];
+                homepageData.splice(evt.newIndex, 0, movedCategory);
+                save();
+            }
+        }));
+    }
 }
 
 // === SAVE DATA & SETTINGS ===
